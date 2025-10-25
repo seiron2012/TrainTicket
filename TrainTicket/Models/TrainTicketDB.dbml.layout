@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 9.5" name="TrainTicketDB">
+  <DataContextMoniker Name="/TrainTicketDBDataContext" />
+  <nestedChildShapes>
+    <classShape Id="32e5ce4f-d7cd-494c-90a8-8eafa87e44da" absoluteBounds="0.75, 2.25, 2, 1.9631982421875005">
+      <DataClassMoniker Name="/TrainTicketDBDataContext/Account" />
+      <nestedChildShapes>
+        <elementListCompartment Id="017ce83c-b2ef-46b6-aba3-d41731543bea" absoluteBounds="0.765, 2.71, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="25c61013-4e0e-4229-a470-c489da7d872c" absoluteBounds="6.25, 1, 2, 1.9631982421875003">
+      <DataClassMoniker Name="/TrainTicketDBDataContext/OrderDetail" />
+      <nestedChildShapes>
+        <elementListCompartment Id="9a4bbb0e-7034-4252-8cc6-e08942b8faa2" absoluteBounds="6.265, 1.46, 1.9700000000000002, 1.4031982421875" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="dfe699dc-0e2b-411c-b1bd-273e5349eb86" absoluteBounds="3.5, 1.125, 2, 1.7708968098958329">
+      <DataClassMoniker Name="/TrainTicketDBDataContext/Order" />
+      <nestedChildShapes>
+        <elementListCompartment Id="e92ccd78-b035-4ac5-b68f-ba05f5bb33e3" absoluteBounds="3.515, 1.585, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="1de940b7-8f86-4aef-8cb5-fbfab21bfe87" absoluteBounds="6.75, 4.75, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/TrainTicketDBDataContext/PaymentInfo" />
+      <nestedChildShapes>
+        <elementListCompartment Id="de224ce1-6769-454b-bedb-41f22d550a60" absoluteBounds="6.765, 5.21, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="c9546c62-5231-488a-8992-0f13b95ca486" absoluteBounds="3.5, 3.625, 2, 1.7708968098958326">
+      <DataClassMoniker Name="/TrainTicketDBDataContext/RefundRequest" />
+      <nestedChildShapes>
+        <elementListCompartment Id="1ed99096-45cc-4e58-912e-300427405d40" absoluteBounds="3.515, 4.085, 1.9700000000000002, 1.2108968098958333" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <classShape Id="ccf85928-22bd-4201-856a-4a19c899f718" absoluteBounds="3.5, 6.875, 2, 2.3478011067708344">
+      <DataClassMoniker Name="/TrainTicketDBDataContext/Route" />
+      <nestedChildShapes>
+        <elementListCompartment Id="3ef5b9c1-73e2-4d51-ac93-e01d5aa575bc" absoluteBounds="3.515, 7.335, 1.9700000000000002, 1.7878011067708335" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+    <associationConnector edgePoints="[(5.5 : 2.01044840494792); (6.25 : 2.01044840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TrainTicketDBDataContext/Order/Order_OrderDetail" />
+      <nodes>
+        <classShapeMoniker Id="dfe699dc-0e2b-411c-b1bd-273e5349eb86" />
+        <classShapeMoniker Id="25c61013-4e0e-4229-a470-c489da7d872c" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 2.57294840494792); (3.5 : 2.57294840494792)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TrainTicketDBDataContext/Account/Account_Order" />
+      <nodes>
+        <classShapeMoniker Id="32e5ce4f-d7cd-494c-90a8-8eafa87e44da" />
+        <classShapeMoniker Id="dfe699dc-0e2b-411c-b1bd-273e5349eb86" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(2.75 : 3.91909912109375); (3.5 : 3.91909912109375)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TrainTicketDBDataContext/Account/Account_RefundRequest" />
+      <nodes>
+        <classShapeMoniker Id="32e5ce4f-d7cd-494c-90a8-8eafa87e44da" />
+        <classShapeMoniker Id="c9546c62-5231-488a-8992-0f13b95ca486" />
+      </nodes>
+    </associationConnector>
+    <associationConnector edgePoints="[(5.5 : 8.04890055338542); (6.46875 : 8.04890055338542); (6.46875 : 2.9631982421875)]" fixedFrom="Algorithm" fixedTo="Algorithm">
+      <AssociationMoniker Name="/TrainTicketDBDataContext/Route/Route_OrderDetail" />
+      <nodes>
+        <classShapeMoniker Id="ccf85928-22bd-4201-856a-4a19c899f718" />
+        <classShapeMoniker Id="25c61013-4e0e-4229-a470-c489da7d872c" />
+      </nodes>
+    </associationConnector>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

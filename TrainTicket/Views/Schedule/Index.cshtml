@@ -1,0 +1,73 @@
+﻿@{
+    ViewBag.Title = "Schedule";
+}
+
+<h2>Schedule</h2>
+
+<!-- Nút Add Schedule -->
+<div style="margin-bottom: 15px;">
+    @Html.ActionLink("Add Schedule", "Add", "Schedule", null, new { @class = "btn btn-primary" })
+</div>
+
+<hr />
+
+<!-- Form tìm kiếm -->
+<form method="get" action="@Url.Action("Index", "Schedule")">
+    <label for="DepartureStation">Departure Station:</label>
+    <input type="text" id="DepartureStation" name="DepartureStation" />
+
+    <label for="ArrivalStation">Arrival Station:</label>
+    <input type="text" id="ArrivalStation" name="ArrivalStation" />
+
+    <label for="DepartureDate">Departure Date:</label>
+    <input type="date" id="DepartureDate" name="DepartureDate" />
+
+    <button type="submit" class="btn btn-success">Search</button>
+</form>
+
+<hr />
+
+<!-- Danh sách các chuyến đi sẽ hiển thị tại đây -->
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Train Code</th>
+            <th>Departure Station</th>
+            <th>Arrival Station</th>
+            <th>Departure Date</th>
+            <th>Departure Time</th>
+            <th>Arrival Time</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var route in Model)
+        {
+            <tr><tr>
+    <td>@route.MãTour</td>
+    <td>@route.ĐiểmKhởiHành</td>
+    <td>@route.ĐiểmĐến</td>
+    <td>@route.NgàyKhởiHành.ToString("yyyy-MM-dd")</td>
+    <td>@route.ThờiGianKhởiHành.ToString(@"hh\:mm")</td>
+    <td>@route.ThờiGianĐến.ToString(@"hh\:mm")</td>
+    <td>@route.GiáTiền.ToString("N0")</td> <!-- Ví dụ: định dạng 1,000,000 -->
+</tr>
+
+                ...
+                <td>@String.Format("{0:0,0} VND", route.TicketPrice)</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = route.RouteID }, new { @class = "btn btn-warning" })
+
+                    @using (Html.BeginForm("Delete", "Schedule", new { id = route.RouteID }, FormMethod.Post, new { @style = "display:inline;" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger"
+                                onclick="return confirm('Are you sure you want to delete this schedule?');">
+                            Delete
+                        </button>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
